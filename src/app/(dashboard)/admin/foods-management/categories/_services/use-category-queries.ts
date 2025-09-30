@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getCategories } from "./categories-queries";
+import { getCategories } from "./category-queries";
 
 const useCategories = () => {
   return useQuery({

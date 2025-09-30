@@ -207,7 +207,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       </Collapsible.Root>
 
       <main
-        className={`bg-green-200 transition-margin mt-5 flex-1 p-4 duration-300 ${
+        className={`transition-margin mt-5 flex-1 p-4 duration-300 ${
           open ? "ml-64" : "ml-12"
         }`}
       >
