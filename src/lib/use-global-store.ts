@@ -45,7 +45,7 @@ const useGlobalStore = createStore<Store>(
 );
 
 const alert = (config: AlertConfig) => {
-  useGlobalStore.getState().showAlert(config);
+  return useGlobalStore.getState().showAlert(config);
 };
 
 export { useGlobalStore, alert };

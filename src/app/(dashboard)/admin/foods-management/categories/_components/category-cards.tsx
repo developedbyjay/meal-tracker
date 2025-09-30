@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useDeleteCategory } from "../_services/use-category-mutations";
 import { useCategories } from "../_services/use-category-queries";
 import { Edit, Trash } from "lucide-react";
+import { alert } from "@/lib/use-global-store";
 
 const CategoryCards = () => {
   const categoriesQuery = useCategories();
@@ -31,7 +32,14 @@ const CategoryCards = () => {
               variant="ghost"
               size="icon"
               onClick={() => {
-                deleteCategory.mutate(item.id);
+                alert({
+                  onConfirm: () => deleteCategory.mutate(item.id),
+                  title: "Delete Category",
+                  description:
+                    "Are you sure you want to delete this category? This action cannot be undone.",
+                  confirmLabel: "Delete",
+                  cancelLabel: "Cancel",
+                });
               }}
             >
               <Trash />
