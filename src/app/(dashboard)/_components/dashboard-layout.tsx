@@ -1,5 +1,6 @@
 "use client";
 
+import z from 'zod';
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ReactNode, useState } from "react";
@@ -27,6 +28,9 @@ import {
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { customErrorMap } from '@/lib/custom-error-map';
+
+z.setErrorMap(customErrorMap);
 
 type DashboardLayoutProps = {
   children: ReactNode;

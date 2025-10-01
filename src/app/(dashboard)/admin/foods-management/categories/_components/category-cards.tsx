@@ -36,7 +36,7 @@ const CategoryCards = () => {
                   onConfirm: () => deleteCategory.mutate(item.id),
                   title: "Delete Category",
                   description:
-                    "Are you sure you want to delete this category? This action cannot be undone.",
+                    `Are you sure you want to delete ${item.name}? This action cannot be undone.`,
                   confirmLabel: "Delete",
                   cancelLabel: "Cancel",
                 });
