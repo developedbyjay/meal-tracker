@@ -10,7 +10,7 @@ type ControlledInputProps<T extends FieldValues> = {
   containerClassName?: string;
 } & ComponentProps<"input">;
 
-const controlledInput = <T extends FieldValues>({
+const ControlledInput = <T extends FieldValues>({
   className,
   type,
   name,
@@ -50,4 +50,4 @@ const controlledInput = <T extends FieldValues>({
   );
 };
 
-export { controlledInput };
+export { ControlledInput };

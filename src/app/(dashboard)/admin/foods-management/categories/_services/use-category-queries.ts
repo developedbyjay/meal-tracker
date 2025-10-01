@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { getCategories } from "./category-queries";
+import { getCategories, getCategory } from "./category-queries";
+import { useCategoriesStore } from "../_libs/use-category-store";
 
 const useCategories = () => {
   return useQuery({
@@ -8,6 +9,14 @@ const useCategories = () => {
   });
 };
 
+const useCategory = () => {
+  const { selectedCategoryId } = useCategoriesStore();
 
+  return useQuery({
+    queryKey: ["categories", { selectedCategoryId }],
+    queryFn: () => getCategory(selectedCategoryId!),
+    enabled: !!selectedCategoryId,
+  });
+};
 
-export { useCategories };
+export { useCategories, useCategory };
