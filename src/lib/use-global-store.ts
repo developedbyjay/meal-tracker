@@ -7,6 +7,7 @@ type AlertConfig = {
   cancelLabel?: string;
   onConfirm?: () => void;
   onCancel?: () => void;
+  renderCustomContent?: () => React.ReactNode;
 };
 
 type State = {
@@ -48,4 +49,7 @@ const alert = (config: AlertConfig) => {
   return useGlobalStore.getState().showAlert(config);
 };
 
-export { useGlobalStore, alert };
+const closeAlert = () => {
+  return useGlobalStore.getState().updateAlertOpen(false);
+};
+export { useGlobalStore, alert, closeAlert };

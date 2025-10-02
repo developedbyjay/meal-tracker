@@ -150,7 +150,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             </Button>
           </Collapsible.Trigger>
 
-          <div className="flex w-full justify-end">
+          <div className="flex gap-1 w-full justify-end">
             <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -187,35 +187,36 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           </div>
         </div>
 
-        <Collapsible.Content
-          forceMount
-          className={`bg-background fixed rounded-xl top-0 left-0 h-[50%] w-64 border  p-4 transition-transform duration-300 ${
-            open ? "translate-x-0" : "-translate-x-full"
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <h1 className="font-semibold">Admin Dashboard </h1>
-            <Collapsible.Trigger asChild>
-              <Button size="icon" variant="outline">
-                <ChevronLeft />
-              </Button>
-            </Collapsible.Trigger>
-          </div>
-          <Separator className="my-2" />
-          <div className="mt-4">
-            {ROUTE_GROUPS.map((routeGroup) => (
-              <RouteGroup {...routeGroup} key={routeGroup.group} />
-            ))}
-          </div>
-        </Collapsible.Content>
+        {open && (
+          <Collapsible.Content
+            forceMount
+            className={`bg-background fixed rounded-xl top-0 left-0 h-[50%] w-64 border  p-4 transition-transform duration-300 ${
+              open ? "translate-x-0" : "-translate-x-full"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h1 className="font-semibold">Admin Dashboard </h1>
+              <Collapsible.Trigger asChild>
+                <Button size="icon" variant="outline">
+                  <ChevronLeft />
+                </Button>
+              </Collapsible.Trigger>
+            </div>
+            <Separator className="my-2" />
+            <div className="mt-4">
+              {ROUTE_GROUPS.map((routeGroup) => (
+                <RouteGroup {...routeGroup} key={routeGroup.group} />
+              ))}
+            </div>
+          </Collapsible.Content>
+        )}
       </Collapsible.Root>
 
       <main
         className={`transition-margin mt-5 flex-1 p-4 duration-300 ${
-          open ? "ml-64" : "ml-12"
+          open ? "ml-64" : ""
         }`}
       >
-    
         {children}
       </main>
     </div>

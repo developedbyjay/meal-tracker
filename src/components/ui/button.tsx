@@ -76,7 +76,7 @@ const Button = ({
   size,
   asChild = false,
   isLoading = false,
-  loadingText,
+  loadingText ,
   children,
   disabled,
   badge,

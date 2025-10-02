@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { ComponentProps } from "react";
 import { Controller, FieldValues, Path, useFormContext } from "react-hook-form";
@@ -8,6 +10,7 @@ type ControlledInputProps<T extends FieldValues> = {
   name: Path<T>;
   label?: string;
   containerClassName?: string;
+  onValueChange?: (value: any) => void;
 } & ComponentProps<"input">;
 
 const ControlledInput = <T extends FieldValues>({
@@ -16,9 +19,17 @@ const ControlledInput = <T extends FieldValues>({
   name,
   label,
   containerClassName,
+  onValueChange,
   ...props
 }: ControlledInputProps<T>) => {
-  const { control } = useFormContext<T>();
+  const { control, watch } = useFormContext<T>();
+  // const value = watch(name); 
+
+  // useEffect(() => {
+  //   if (onValueChange) {
+  //     onValueChange(value);
+  //   }
+  // }, [value, onValueChange]);
 
   return (
     <div className={cn(`w-full`, containerClassName)}>

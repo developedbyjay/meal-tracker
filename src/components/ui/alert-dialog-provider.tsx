@@ -13,7 +13,7 @@ import {
 const AlertDialogProvider = () => {
   const { alertConfig, alertOpen, updateAlertOpen } = useGlobalStore();
 
-  if (!alertConfig) return null;
+  if (!alertConfig || !alertOpen) return null;
 
   const handleConfirm = () => {
     if (alertConfig.onConfirm) {
@@ -31,25 +31,31 @@ const AlertDialogProvider = () => {
 
   return (
     <AlertDialog open={alertOpen} onOpenChange={updateAlertOpen}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>
-            {alertConfig.title || "Confirmation Required"}
-          </AlertDialogTitle>
-          <AlertDialogDescription>
-            {alertConfig.description ||
-              "Are you sure you want to perform this action"}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel onClick={handleCancel}>
-            {alertConfig.cancelLabel || "Cancel"}
-          </AlertDialogCancel>
-          <AlertDialogAction onClick={handleConfirm}>
-            {alertConfig.confirmLabel || "Continue"}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
+      {alertConfig.renderCustomContent ? (
+        <AlertDialogContent>
+          {alertConfig.renderCustomContent()}
+        </AlertDialogContent>
+      ) : (
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {alertConfig.title || "Confirmation Required"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {alertConfig.description ||
+                "Are you sure you want to perform this action"}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={handleCancel}>
+              {alertConfig.cancelLabel || "Cancel"}
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirm}>
+              {alertConfig.confirmLabel || "Continue"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      )}
     </AlertDialog>
   );
 };
