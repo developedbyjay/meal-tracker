@@ -2,7 +2,7 @@
 
 import db from "@/lib/db";
 import { executeActions } from "@/lib/execute-actions";
-import { CategorySchema } from "../_types/category-schema";
+import { CategorySchema } from "../_types/schema";
 
 const deleteCategory = async (id: number) => {
   return await executeActions({

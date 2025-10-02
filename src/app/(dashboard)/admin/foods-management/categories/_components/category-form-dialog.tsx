@@ -16,7 +16,7 @@ import {
   categoryDefaultValues,
   categorySchema,
   CategorySchema,
-} from "../_types/category-schema";
+} from "../_types/schema";
 import {
   useCreateCategory,
   useUpdateCategory,
@@ -105,7 +105,7 @@ const CategoryFormDialog = ({ smallTrigger }: CategoryFormDialogProps) => {
                   <ControlledInput<CategorySchema>
                     name="name"
                     label="Name"
-                    type="text" 
+                    type="text"
                     placeholder="Enter category name"
                     // onValueChange={(value) =>
                     //   console.log("Name changed to:", value)
