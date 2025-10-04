@@ -26,14 +26,16 @@ const createStore = <T extends object>(
       storage: createJSONStorage(() =>
         storage === "local" ? localStorage : sessionStorage
       ),
-      partialize: (state) =>
+      partialize: (
+        state // cspell:ignore partialize
+      ) =>
         Object.fromEntries(
           Object.entries(state).filter(
             ([key]) => !excludeFromPersist?.includes(key as keyof T)
           )
         ),
-    }) 
+    })
   );
 };
 
-export {createStore}
+export { createStore };
