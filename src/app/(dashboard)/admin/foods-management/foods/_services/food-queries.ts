@@ -10,7 +10,7 @@ import { toStringSafe } from "@/lib/utils";
 type FoodWithServingUnits = Prisma.FoodGetPayload<{
   include: {
     foodServingUnit: true;
-    category: true;
+    // category: true;
   };
 }>;
 
@@ -78,7 +78,10 @@ const getFoods = async (
       orderBy: { [sortBy]: sortOrder },
       skip,
       take: pageSize,
-      include: { foodServingUnit: true, category: true },
+      include: {
+        foodServingUnit: true
+        // , category: true
+      },
     }),
   ]);
 
