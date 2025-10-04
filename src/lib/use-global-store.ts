@@ -52,4 +52,5 @@ const alert = (config: AlertConfig) => {
 const closeAlert = () => {
   return useGlobalStore.getState().updateAlertOpen(false);
 };
+
 export { useGlobalStore, alert, closeAlert };
