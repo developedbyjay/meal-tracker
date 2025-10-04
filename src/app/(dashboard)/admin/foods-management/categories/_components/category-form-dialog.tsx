@@ -11,7 +11,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus } from "lucide-react";
 import { useEffect } from "react";
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler, useForm, FormProvider } from "react-hook-form";
 import {
   categoryDefaultValues,
   categorySchema,
@@ -23,7 +23,7 @@ import {
 } from "../_services/use-category-mutations";
 import { useCategory } from "../_services/use-category-queries";
 import { useCategoriesStore } from "../_libs/use-category-store";
-import { ControlledInput } from "@/components/ui/controlled-input";
+import { ControlledInput } from "@/components/ui/controlled/controlled-input";
 
 type CategoryFormDialogProps = {
   smallTrigger?: boolean;

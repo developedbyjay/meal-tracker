@@ -3,7 +3,7 @@
 import { Prisma } from "$/generated/prisma";
 import db from "@/lib/db";
 import { foodFiltersSchema, FoodFiltersSchema } from "../_types/filter-schema";
-import { PaginatedResult } from "@/lib/types/paginated-result";
+import { PaginatedResult } from "@/lib/types/index";
 import { FoodSchema } from "../_types/food-schema";
 import { toStringSafe } from "@/lib/utils";
 

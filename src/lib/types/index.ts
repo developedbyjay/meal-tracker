@@ -6,5 +6,9 @@ type PaginatedResult<T> = {
   totalPages: number;
 };
 
+type ValueLabel = {
+  value: string | number;
+  label: string;
+};
 
-export { type PaginatedResult };
+export { type PaginatedResult, type ValueLabel };
