@@ -45,16 +45,16 @@ export const ControlledSelect = <T extends FieldValues>({
         name={name}
         control={control}
         render={({
-          field: { onChange, ...restField },
+          field: { value, onChange, ...restField },
           fieldState: { error },
         }) => (
           <>
-            <Select onValueChange={onChange} {...restField}>
-              <div className="relative flex ">
+            <Select value={value} onValueChange={onChange} {...restField}>
+              <div className="relative flex w-full ">
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder={placeholder} />
                 </SelectTrigger>
-                {clearable && !!restField.value && (
+                {clearable && !!value && (
                   <Button
                     variant="ghost"
                     className="text-foreground

@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -26,7 +27,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { ControlledInput } from "@/components/ui/controlled/controlled-input";
 import { ControlledSelect } from "@/components/ui/controlled/controlled-select";
-import { useEffect } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useCategories } from "@/app/(dashboard)/admin/foods-management/categories/_services/use-category-queries";
 import { SpecifyFoodServingUnits } from "@/app/(dashboard)/admin/foods-management/foods/_components/specify-serving-unit";
@@ -81,6 +81,7 @@ const FoodFormDialog = () => {
   const disabledSubmit = servingUnitDialogOpen || categoryDialogOpen;
 
   const onSubmit: SubmitHandler<FoodSchema> = (data) => {
+
     if (data.action === "create") {
       createFoodMutation.mutate(data, {
         onSuccess: handleSuccess,
@@ -118,10 +119,12 @@ const FoodFormDialog = () => {
                 />
               </div>
 
-              <div className="col-span-1 flex items-end">
+              <div className="flex gap-1 items-end-safe">
                 <ControlledSelect<FoodSchema>
-                  label="Category"
                   name="categoryId"
+                  label="Category"
+                  clearable
+                  placeholder="Select category..."
                   options={categoriesQuery.data?.map((item) => ({
                     label: item.name,
                     value: item.id,

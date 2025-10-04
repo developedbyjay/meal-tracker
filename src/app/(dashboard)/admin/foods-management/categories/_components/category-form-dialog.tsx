@@ -27,6 +27,7 @@ import { ControlledInput } from "@/components/ui/controlled/controlled-input";
 
 type CategoryFormDialogProps = {
   smallTrigger?: boolean;
+
 };
 const CategoryFormDialog = ({ smallTrigger }: CategoryFormDialogProps) => {
   const form = useForm<CategorySchema>({
@@ -79,6 +80,7 @@ const CategoryFormDialog = ({ smallTrigger }: CategoryFormDialogProps) => {
 
   return (
     <>
+      
       <Dialog open={categoryDialogOpen} onOpenChange={handleDialogOpenChange}>
         <DialogTrigger asChild>
           {smallTrigger ? (
@@ -92,7 +94,7 @@ const CategoryFormDialog = ({ smallTrigger }: CategoryFormDialogProps) => {
             </Button>
           )}
         </DialogTrigger>
-        <DialogContent aria-describedby="category">
+   <DialogContent aria-describedby="category">
           <DialogHeader>
             <DialogTitle className="text-2xl">
               {selectedCategoryId ? "Edit Category" : "Create a New Category"}
@@ -120,7 +122,8 @@ const CategoryFormDialog = ({ smallTrigger }: CategoryFormDialogProps) => {
               </Button>
             </DialogFooter>
           </form>
-        </DialogContent>
+        </DialogContent> 
+        
       </Dialog>
     </>
   );

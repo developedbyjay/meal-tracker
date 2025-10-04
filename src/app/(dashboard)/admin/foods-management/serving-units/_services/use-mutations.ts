@@ -2,7 +2,7 @@ import {
   createServingUnit,
   deleteServingUnit,
   updateServingUnit,
-} from "@/app/(dashboard)/admin/foods-management/serving-units/_services/services";
+} from "@/app/(dashboard)/admin/foods-management/serving-units/_services/serving-unit";
 import { ServingUnitSchema } from "@/app/(dashboard)/admin/foods-management/serving-units/_types/schema";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";

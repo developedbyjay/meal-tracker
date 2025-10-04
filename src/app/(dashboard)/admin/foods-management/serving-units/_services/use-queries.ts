@@ -2,7 +2,7 @@ import { useServingUnitsStore } from "@/app/(dashboard)/admin/foods-management/s
 import {
   getServingUnit,
   getServingUnits,
-} from "@/app/(dashboard)/admin/foods-management/serving-units/_services/services";
+} from "@/app/(dashboard)/admin/foods-management/serving-units/_services/serving-unit";
 import { useQuery } from "@tanstack/react-query";
 
 const useServingUnits = () => {
