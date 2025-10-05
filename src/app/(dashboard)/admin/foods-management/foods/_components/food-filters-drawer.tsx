@@ -53,7 +53,7 @@ const FoodFiltersDrawer = () => {
   );
 
   const searchTerm = useWatch({ control: form.control, name: "searchTerm" });
-  const debouncedSearchTerm = useDebounce(searchTerm, 400);
+  const debouncedSearchTerm = useDebounce(searchTerm);
 
   useEffect(() => {
     updateFoodFiltersSearchTerm(debouncedSearchTerm);
