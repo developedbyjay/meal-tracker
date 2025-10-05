@@ -49,6 +49,7 @@ const SpecifyFoodServingUnits = () => {
               <div className="col-span-1 flex items-end">
                 <ControlledSelect<FoodSchema>
                   label="Food Serving Unit"
+                  clearable
                   name={`foodServingUnits.${index}.foodServingUnitId`}
                   options={servingUnitsQuery.data?.map((item) => ({
                     label: item.name,

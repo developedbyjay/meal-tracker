@@ -35,22 +35,22 @@ const useFoodsStore = createStore<Store>(
       set((state) => {
         state.selectedFoodId = id;
       }),
-    
+
     updateFoodDialogOpen: (is) =>
       set((state) => {
         state.foodDialogOpen = is;
       }),
-    
+
     updateFoodFilters: (filters) =>
       set((state) => {
         state.foodFilters = filters;
       }),
-    
+
     updateFoodFiltersDrawerOpen: (is) =>
       set((state) => {
         state.foodFiltersDrawerOpen = is;
       }),
-    
+
     updateFoodFiltersPage: (action) =>
       set((state) => {
         const currentPage = state.foodFilters.page;

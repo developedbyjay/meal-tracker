@@ -49,7 +49,7 @@ export const ControlledSelect = <T extends FieldValues>({
           fieldState: { error },
         }) => (
           <>
-            <Select value={value} onValueChange={onChange} {...restField}>
+            <Select onValueChange={onChange} {...restField}>
               <div className="relative flex w-full ">
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder={placeholder} />
