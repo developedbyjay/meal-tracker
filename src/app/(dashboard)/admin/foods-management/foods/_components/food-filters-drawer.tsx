@@ -45,6 +45,7 @@ const FoodFiltersDrawer = () => {
     updateFoodFiltersDrawerOpen,
     updateFoodFiltersSearchTerm,
     updateFoodFiltersPageSize,
+ 
     foodFilters,
   } = useFoodsStore();
 

@@ -81,6 +81,7 @@ const useFoodsStore = createStore<Store>(
       }),
     updateFoodFiltersPageSize: (pageSize) =>
       set((state) => {
+        state.foodFilters.page = 1
         state.foodFilters.pageSize = pageSize;
       }),
   }),

@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import bcrypt from "bcrypt";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -15,3 +16,7 @@ export const toNumberSafe = (value: unknown): number => {
   const parsed = Number(value);
   return isNaN(parsed) ? 0 : parsed;
 };
+
+export const hashPassword = async (password: string) => {
+  return await bcrypt.hash(password, 10);
+}
