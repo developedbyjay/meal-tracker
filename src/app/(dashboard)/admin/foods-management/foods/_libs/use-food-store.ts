@@ -20,6 +20,7 @@ type Actions = {
   updateFoodFiltersSearchTerm: (
     str: State["foodFilters"]["searchTerm"]
   ) => void;
+  updateFoodFiltersPageSize: (size: State["foodFilters"]["pageSize"]) => void;
 };
 
 type Store = State & Actions;
@@ -63,17 +64,24 @@ const useFoodsStore = createStore<Store>(
         } else if (typeof action === "number") {
           newPage = action;
         }
+        console.log("New Page:", newPage);
 
-        return {
-          foodFilters: {
-            ...state.foodFilters,
-            page: newPage,
-          },
-        };
+        state.foodFilters.page = newPage;
+        // return {
+        //   foodFilters: {
+        //     ...state.foodFilters,
+        //     page: newPage,
+        //   },
+        // };
       }),
+
     updateFoodFiltersSearchTerm: (searchTerm) =>
       set((state) => {
         state.foodFilters.searchTerm = searchTerm;
+      }),
+    updateFoodFiltersPageSize: (pageSize) =>
+      set((state) => {
+        state.foodFilters.pageSize = pageSize;
       }),
   }),
   {

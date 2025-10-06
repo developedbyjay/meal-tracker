@@ -44,6 +44,7 @@ const FoodFiltersDrawer = () => {
     foodFiltersDrawerOpen,
     updateFoodFiltersDrawerOpen,
     updateFoodFiltersSearchTerm,
+    updateFoodFiltersPageSize,
     foodFilters,
   } = useFoodsStore();
 
@@ -72,6 +73,10 @@ const FoodFiltersDrawer = () => {
     updateFoodFiltersDrawerOpen(false);
   };
 
+  const handlePageSize = (value: number) => {
+    updateFoodFiltersPageSize(value);
+  };
+
   return (
     <Drawer
       open={foodFiltersDrawerOpen}
@@ -80,12 +85,27 @@ const FoodFiltersDrawer = () => {
       handleOnly
     >
       <FormProvider {...form}>
-        <div className="flex gap-2">
+        <div className="flex gap-2 items-center">
           <ControlledInput<FoodFiltersSchema>
             containerClassName="max-w-48"
             name="searchTerm"
             placeholder="Quick Search"
           />
+
+          <ControlledSelect<FoodFiltersSchema>
+            containerClassName="max-w-40"
+            clearable
+            placeholder="Items per page"
+            name="pageSize"
+            options={[
+              { label: "2", value: 2 },
+              { label: "5", value: 5 },
+              { label: "10", value: 10 },
+              { label: "15", value: 15 },
+            ]}
+            onUpdate={(val) => handlePageSize(Number(val))}
+          />
+
           <DrawerTrigger asChild>
             <Button variant="outline" badge={areFiltersModified}>
               <FilterIcon />

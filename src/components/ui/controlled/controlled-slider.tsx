@@ -18,7 +18,7 @@ function ControlledSlider<T extends FieldValues>({
   defaultValue,
   min = 0,
   max = 100,
-  minStepsBetweenThumbs = 1,
+  minStepsBetweenThumbs = 20,
   ...props
 }: SliderProps<T>) {
   const { control } = useFormContext<T>();
@@ -36,15 +36,15 @@ function ControlledSlider<T extends FieldValues>({
 
         const handleValueChange = (newValues: number[]) => {
           
-            console.log("newValues", newValues);
-          
           if (minStepsBetweenThumbs > 1 && newValues.length > 1) {
             for (let i = 0; i < newValues.length - 1; i++) {
               if (newValues[i + 1] - newValues[i] < minStepsBetweenThumbs) {
+            
                 return;
               }
             }
           }
+
           field.onChange(newValues);
         };
 
@@ -102,6 +102,7 @@ function ControlledSlider<T extends FieldValues>({
                     <span>{index === 0 ? "Min" : "Max"}</span>
                     <span>{singleValue.toLocaleString()}</span>
                   </li>
+                 
                 ))}
               </ol>
             </div>

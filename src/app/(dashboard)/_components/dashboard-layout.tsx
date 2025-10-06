@@ -213,7 +213,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       </Collapsible.Root>
 
       <main
-        className={`transition-margin mt-5 flex-1 p-4 duration-300 ${
+        className={`transition-margin pb-32 h-screen overflow-y-scroll mt-5 flex-1 p-4 duration-300 ${
           open ? "ml-64" : ""
         }`}
       >

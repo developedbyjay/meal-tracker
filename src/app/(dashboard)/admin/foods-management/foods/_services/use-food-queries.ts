@@ -5,8 +5,12 @@ import {
 } from "@/app/(dashboard)/admin/foods-management/foods/_services/food-queries";
 import { useQuery } from "@tanstack/react-query";
 
+// we are subscribing only to specific parts of the store to avoid unnecessary re-renders
+
 const useFoods = () => {
-  const { foodFilters } = useFoodsStore();
+  const foodFilters = useFoodsStore(state => state.foodFilters);
+  
+
 
   return useQuery({
     queryKey: ["foods", foodFilters],
@@ -15,7 +19,8 @@ const useFoods = () => {
 };
 
 const useFood = () => {
-  const { selectedFoodId } = useFoodsStore();
+  const selectedFoodId = useFoodsStore(state => state.selectedFoodId);
+
 
   return useQuery({
     queryKey: ["foods", { selectedFoodId }],

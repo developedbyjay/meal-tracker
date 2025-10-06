@@ -22,6 +22,8 @@ type ControlledSelectProps<T extends FieldValues> = {
   options?: ValueLabel[];
   placeholder?: string;
   clearable?: boolean;
+  containerClassName?: string;
+  onUpdate?: (value: string) => void;
 } & ComponentProps<"select">;
 
 export const ControlledSelect = <T extends FieldValues>({
@@ -30,6 +32,8 @@ export const ControlledSelect = <T extends FieldValues>({
   options,
   placeholder,
   clearable,
+  containerClassName,
+  onUpdate,
   ...props
 }: ControlledSelectProps<T>) => {
   const { control } = useFormContext<T>();
@@ -49,8 +53,18 @@ export const ControlledSelect = <T extends FieldValues>({
           fieldState: { error },
         }) => (
           <>
-            <Select onValueChange={onChange} {...restField}>
-              <div className="relative flex w-full ">
+            <Select
+              value={
+                value === undefined || value === null ? "" : value.toString()
+             
+              }
+              onValueChange={(val) => {
+                onUpdate?.(val);
+                onChange(val);
+              }}
+              {...restField}
+            >
+              <div className={`relative flex w-full ${containerClassName} `}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder={placeholder} />
                 </SelectTrigger>
