@@ -1,6 +1,6 @@
 "use client";
 
-import z from 'zod';
+import z from "zod";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ReactNode, useState } from "react";
@@ -28,12 +28,16 @@ import {
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { customErrorMap } from '@/lib/custom-error-map';
+import { customErrorMap } from "@/lib/custom-error-map";
+import { Session } from "next-auth";
+import { useSignOut } from "@/app/(auth)/sign-in/_services/use-signin-mutations";
+import { Role } from "$/generated/prisma";
 
 z.setErrorMap(customErrorMap);
 
 type DashboardLayoutProps = {
   children: ReactNode;
+  session: Session;
 };
 
 type RouteGroupType = {
@@ -134,8 +138,27 @@ const RouteGroup = ({ group, items }: RouteGroupProps) => {
   );
 };
 
-const DashboardLayout = ({ children }: DashboardLayoutProps) => {
+const DashboardLayout = ({ children, session }: DashboardLayoutProps) => {
+
+
+  if (!session || !session.user) return;
+
+
   const [open, setOpen] = useState(false);
+  const signOutMutation = useSignOut();
+  const userRole = session.user.role;
+
+  
+  const filteredRouteGroups = ROUTE_GROUPS.filter((group) => {
+    if (userRole === Role.ADMIN) {
+      return group.group === "Foods Management";
+    } else {
+      return group.group === "Meals Management";
+    }
+  });
+
+  const handleLogout = () => signOutMutation.mutate();
+
   return (
     <div className="bg-background fixed z-10 h-13 w-full items-center justify-between border-b px-2">
       <Collapsible.Root
@@ -152,38 +175,42 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
 
           <div className="flex gap-1 w-full justify-end">
             <ThemeToggle />
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="flex h-9 items-center gap-2 px-2 "
-                >
-                  <Avatar className="size-8">
-                    <AvatarFallback>A</AvatarFallback>
-                  </Avatar>
-                  <span className="hidden md:inline">Admin</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <div className="flex items-center gap-3 px-2 py-1.5">
-                  <Avatar className="size-10">
-                    <AvatarFallback>A</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-sm font-medium">Admin</p>
-                    <p className="text-muted-foreground text-xs">
-                      admin@test.com
-                    </p>
+            {session && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="flex h-9 items-center gap-2 px-2 "
+                  >
+                    <Avatar className="size-8">
+                      <AvatarFallback>{session.user.name?.[0]}</AvatarFallback>
+                    </Avatar>
+                    <span className="hidden md:inline">
+                      {session.user.name}
+                    </span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <div className="flex items-center gap-3 px-2 py-1.5">
+                    <Avatar className="size-10">
+                      <AvatarFallback>{session.user.name?.[0]}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="text-sm font-medium">{session.user.name}</p>
+                      <p className="text-muted-foreground text-xs">
+                        {session.user.email}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => {}} variant="destructive">
-                  <LogOut className="size-4" /> Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} variant="destructive">
+                    <LogOut className="size-4" /> Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
 
@@ -204,7 +231,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             </div>
             <Separator className="my-2" />
             <div className="mt-4">
-              {ROUTE_GROUPS.map((routeGroup) => (
+              {filteredRouteGroups.map((routeGroup) => (
                 <RouteGroup {...routeGroup} key={routeGroup.group} />
               ))}
             </div>

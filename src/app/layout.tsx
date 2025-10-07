@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { DashboardLayout } from "./(dashboard)/_components/dashboard-layout";
 import { Providers } from "@/components/providers";
 
 const geistSans = Geist({
@@ -30,7 +29,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased mt-0`}
       >
         <Providers>
-          <DashboardLayout>{children}</DashboardLayout>
+{children}
         </Providers>
       </body>
     </html>
