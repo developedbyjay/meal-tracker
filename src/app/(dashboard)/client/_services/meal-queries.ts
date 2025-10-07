@@ -11,15 +11,11 @@ import { toStringSafe } from "@/lib/utils";
 import { Prisma } from "$/generated/prisma";
 
 const getMeals = async (filters: MealFiltersSchema) => {
-  console.log("=== getMeals called ===");
   const validatedFilters = mealFiltersSchema.parse(filters);
-  console.log("Validated filters:", validatedFilters);
 
   const session = await auth();
-  console.log("Session user ID:", session?.user?.id);
 
   const { dateTime } = validatedFilters || {};
-  console.log("DateTime from filters:", dateTime);
 
   const where: Prisma.MealWhereInput = {};
 
@@ -33,17 +29,13 @@ const getMeals = async (filters: MealFiltersSchema) => {
       gte: startDate,
       lte: endDate,
     };
-    console.log("Date filter applied:", { startDate, endDate });
   }
 
   if (session?.user?.id) {
     where.userId = {
       equals: +session.user.id,
     };
-    console.log("User filter applied:", +session.user.id);
   }
-
-  console.log("Final where clause:", JSON.stringify(where, null, 2));
 
   const data = await db.meal.findMany({
     where,
@@ -58,12 +50,6 @@ const getMeals = async (filters: MealFiltersSchema) => {
     },
   });
 
-  console.log("Found meals:", data.length);
-  console.log("Meal data:", JSON.stringify(data, null, 2));
-  console.log(
-    "First meal structure:",
-    data[0] ? Object.keys(data[0]) : "No meals"
-  );
   return data;
 };
 

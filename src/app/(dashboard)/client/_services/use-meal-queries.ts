@@ -15,8 +15,6 @@ const useMeals = () => {
       console.log("About to call getMeals with:", mealFilters);
       return getMeals(mealFilters);
     },
-    staleTime: 0, // Disable caching for debugging
-    cacheTime: 0, // Disable caching for debugging
   });
 };
 

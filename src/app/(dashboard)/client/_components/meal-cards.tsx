@@ -24,7 +24,7 @@ const MealCards = () => {
     useMealsStore();
 
   const mealsQuery = useMeals();
-  console.log(mealsQuery.data);
+
 
   const deleteMealMutation = useDeleteMeal();
 
