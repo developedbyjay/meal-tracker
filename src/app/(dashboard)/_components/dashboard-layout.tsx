@@ -139,16 +139,12 @@ const RouteGroup = ({ group, items }: RouteGroupProps) => {
 };
 
 const DashboardLayout = ({ children, session }: DashboardLayoutProps) => {
-
-
   if (!session || !session.user) return;
-
 
   const [open, setOpen] = useState(false);
   const signOutMutation = useSignOut();
   const userRole = session.user.role;
 
-  
   const filteredRouteGroups = ROUTE_GROUPS.filter((group) => {
     if (userRole === Role.ADMIN) {
       return group.group === "Foods Management";
@@ -205,7 +201,10 @@ const DashboardLayout = ({ children, session }: DashboardLayoutProps) => {
                     </div>
                   </div>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} variant="destructive">
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    variant="destructive"
+                  >
                     <LogOut className="size-4" /> Logout
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -222,7 +221,9 @@ const DashboardLayout = ({ children, session }: DashboardLayoutProps) => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <h1 className="font-semibold">Admin Dashboard </h1>
+              <h1 className="font-semibold">
+                {session.user.role === "user" ? "Client" : "Admin"} Dashboard{" "}
+              </h1>
               <Collapsible.Trigger asChild>
                 <Button size="icon" variant="outline">
                   <ChevronLeft />

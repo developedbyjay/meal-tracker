@@ -7,10 +7,16 @@ import { useQuery } from "@tanstack/react-query";
 
 const useMeals = () => {
   const { mealFilters } = useMealsStore();
+  console.log("useMeals - mealFilters:", mealFilters);
 
   return useQuery({
     queryKey: ["meals", mealFilters],
-    queryFn: () => getMeals(mealFilters),
+    queryFn: () => {
+      console.log("About to call getMeals with:", mealFilters);
+      return getMeals(mealFilters);
+    },
+    staleTime: 0, // Disable caching for debugging
+    cacheTime: 0, // Disable caching for debugging
   });
 };
 

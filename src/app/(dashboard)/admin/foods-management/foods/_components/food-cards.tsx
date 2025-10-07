@@ -3,7 +3,7 @@
 import { FoodCardsSkeleton } from "@/app/(dashboard)/admin/foods-management/foods/_components/food-cards-skeleton";
 import { useFoodsStore } from "@/app/(dashboard)/admin/foods-management/foods/_libs/use-food-store";
 import { useDeleteFood } from "@/app/(dashboard)/admin/foods-management/foods/_services/use-food-mutations";
-import { useFoods } from "@/app/(dashboard)/admin/foods-management/foods/_services/use-food-queries";
+import { PaginatedResult } from "@/lib/types";
 import { NoItemsFound } from "@/components/no-items-found";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
@@ -11,7 +11,12 @@ import { Separator } from "@/components/ui/separator";
 import { alert } from "@/lib/use-global-store";
 import { Edit, Trash } from "lucide-react";
 
-const FoodCards = () => {
+type FoodCardsProps = {
+  foodsData?: PaginatedResult<any>;
+  isLoading?: boolean;
+};
+
+const FoodCards = ({ foodsData, isLoading }: FoodCardsProps) => {
   const {
     updateSelectedFoodId,
     updateFoodDialogOpen,
@@ -19,11 +24,9 @@ const FoodCards = () => {
     updateFoodFiltersPage,
   } = useFoodsStore();
 
-  const foodsQuery = useFoods();
-
   const deleteFoodMutation = useDeleteFood();
 
-  const totalPages = foodsQuery.data?.totalPages;
+  const totalPages = foodsData?.totalPages;
 
   if (totalPages === 0) {
     return <NoItemsFound onClick={() => updateFoodDialogOpen(true)} />;
@@ -32,11 +35,11 @@ const FoodCards = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-4">
-        {foodsQuery.isLoading ? (
+        {isLoading ? (
           <FoodCardsSkeleton />
         ) : (
           <>
-            {foodsQuery.data?.data.map((item) => (
+            {foodsData?.data.map((item) => (
               <div
                 className="flex flex-col gap-3 rounded-lg border p-6"
                 key={item.id}
